@@ -1,0 +1,216 @@
+<!-- @dsCard group="Portal" viewport="1280x780" name="Folio portal — interactive" subtitle="Clickable recreation: catalog, library, book detail, profile, balance, blog, login" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio — Self-Published Literature</title>
+<link rel="stylesheet" href="../../styles.css">
+<!-- Alternate design-kit fonts (swappable from the Tweaks panel) -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Spectral:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Work+Sans:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+  html, body { background: var(--surface-page); }
+  body { margin: 0; min-height: 100vh; }
+  /* Visible end-state is the base; animate transform only so a throttled/print frame is never blank. */
+  .folio-page-fade { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .folio-page-fade { animation: folioFade .28s var(--ease-out) both; }
+  }
+  @keyframes folioFade { from { transform: translateY(8px); } to { transform: none; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.474.0/dist/umd/lucide.min.js"></script>
+<script src="../../_ds_bundle.js"></script>
+<script src="data.js"></script>
+<script src="theme-presets.js"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<script type="text/babel" src="Shell.jsx"></script>
+<script type="text/babel" src="Homepage.jsx"></script>
+<script type="text/babel" src="MyLibrary.jsx"></script>
+<script type="text/babel" src="BookDetail.jsx"></script>
+<script type="text/babel" src="Cabinet.jsx"></script>
+<script type="text/babel" src="Balance.jsx"></script>
+<script type="text/babel" src="MyBooks.jsx"></script>
+<script type="text/babel" src="Blog.jsx"></script>
+<script type="text/babel" src="Login.jsx"></script>
+
+<script type="text/babel">
+  const ACCOUNTS = [
+    { name: 'Rae Vance', role: 'author' },
+    { name: 'M. Calloway', role: 'reader' },
+  ];
+
+  const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+    "brand": "Ink Blue",
+    "brandColor": "#1E3A5F",
+    "accent": "Terracotta",
+    "accentColor": "#C2603A",
+    "paper": "Warm paper",
+    "display": "Newsreader",
+    "sans": "Hanken Grotesk",
+    "radius": "Rounded",
+    "density": "Cozy",
+    "elevation": "Soft",
+    "typeScale": 1
+  }/*EDITMODE-END*/;
+
+  const TH = window.FOLIO_THEME;
+  const { useTweaks, TweaksPanel, TweakSection, TweakSelect, TweakRadio, TweakSlider, TweakButton, TweakRow, TweakColor } = window;
+
+  // Custom color-swatch control (preset name in, colored circles out) + a "Custom" chip.
+  function SwatchPicker({ label, options, value, onChange, allowCustom }) {
+    return (
+      <TweakRow label={label}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          {options.map((o) => (
+            <button key={o.name} type="button" title={o.name} onClick={() => onChange(o.name)}
+              style={{
+                width: 22, height: 22, borderRadius: 999, background: o.color, cursor: 'pointer', padding: 0,
+                border: '1px solid rgba(0,0,0,.18)',
+                boxShadow: value === o.name ? '0 0 0 2px #fff, 0 0 0 4px #111' : 'none',
+              }} />
+          ))}
+          {allowCustom && (
+            <button type="button" title="Custom" onClick={() => onChange('Custom')}
+              style={{
+                width: 22, height: 22, borderRadius: 999, cursor: 'pointer', padding: 0,
+                background: 'conic-gradient(from 0deg, #e3504a, #e0a93e, #4fa99b, #4f8eae, #7a52b3, #e3504a)',
+                border: '1px solid rgba(0,0,0,.18)',
+                boxShadow: value === 'Custom' ? '0 0 0 2px #fff, 0 0 0 4px #111' : 'none',
+              }} />
+          )}
+        </div>
+      </TweakRow>
+    );
+  }
+
+  function App() {
+    const data = window.FOLIO_DATA;
+    const [account, setAccount] = React.useState(ACCOUNTS[0]);
+    const [route, setRoute] = React.useState('catalog');
+    const [book, setBook] = React.useState(null);
+    const [genre, setGenre] = React.useState(['fantasy', null]);
+    const [toast, setToast] = React.useState(null);
+    const balance = account.role === 'author' ? 1240 : 38;
+
+    const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+    React.useEffect(() => { TH.apply(t); }, [t]);
+    const brandOpts = TH.brands.map((n) => ({ name: n, color: TH.swatch.brand[n] }));
+    const accentOpts = TH.accents.map((n) => ({ name: n, color: TH.swatch.accent[n] }));
+    const paperOpts = TH.papers.map((n) => ({ name: n, color: TH.swatch.paper[n] }));
+    const panel = (
+      <TweaksPanel title="Design kit">
+        <TweakSection label="Color palette" />
+        <SwatchPicker label="Brand" options={brandOpts} value={t.brand} onChange={(v) => setTweak('brand', v)} allowCustom />
+        {t.brand === 'Custom' && <TweakColor label="Brand hex" value={t.brandColor} onChange={(v) => setTweak('brandColor', v)} />}
+        <SwatchPicker label="Accent" options={accentOpts} value={t.accent} onChange={(v) => setTweak('accent', v)} allowCustom />
+        {t.accent === 'Custom' && <TweakColor label="Accent hex" value={t.accentColor} onChange={(v) => setTweak('accentColor', v)} />}
+        <SwatchPicker label="Background" options={paperOpts} value={t.paper} onChange={(v) => setTweak('paper', v)} />
+        <TweakSection label="Typography" />
+        <TweakSelect label="Headline" value={t.display} options={TH.displays} onChange={(v) => setTweak('display', v)} />
+        <TweakSelect label="Body / UI" value={t.sans} options={TH.sansList} onChange={(v) => setTweak('sans', v)} />
+        <TweakSlider label="Type scale" value={t.typeScale} min={0.85} max={1.2} step={0.05} unit="\u00d7" onChange={(v) => setTweak('typeScale', v)} />
+        <TweakSection label="Layout & shape" />
+        <TweakRadio label="Corners" value={t.radius} options={TH.radii} onChange={(v) => setTweak('radius', v)} />
+        <TweakRadio label="Density" value={t.density} options={TH.densities} onChange={(v) => setTweak('density', v)} />
+        <TweakRadio label="Elevation" value={t.elevation} options={TH.elevations} onChange={(v) => setTweak('elevation', v)} />
+        <TweakButton label="Reset to Folio defaults" secondary onClick={() => setTweak({ ...TWEAK_DEFAULTS })} />
+      </TweaksPanel>
+    );
+
+    const go = (r) => { setRoute(r); window.scrollTo({ top: 0 }); };
+    const openBook = (b) => { setBook(b); go('detail'); };
+    const selectGenre = (g, s) => { setGenre([g, s]); go('catalog'); };
+    const addToLib = (b, e) => { if (e) e.stopPropagation(); flash(`Added “${b.title}” to your library`); };
+    function flash(msg) { setToast(msg); clearTimeout(window.__ft); window.__ft = setTimeout(() => setToast(null), 2200); }
+
+    React.useEffect(() => { window.lucide && window.lucide.createIcons(); });
+
+    // Login is a full-screen route without the shell
+    if (route === 'login') {
+      return <React.Fragment><window.FolioLogin accounts={ACCOUNTS} onLogin={(a) => { setAccount(a); go('catalog'); }} />{panel}<KitToggle /></React.Fragment>;
+    }
+
+    let screen;
+    if (route === 'catalog') screen = <window.FolioHome data={data} activeGenre={genre[0]} activeSub={genre[1]} onSelectGenre={selectGenre} onOpenBook={openBook} onAdd={addToLib} />;
+    else if (route === 'library') screen = <window.FolioLibrary data={data} onOpenBook={openBook} />;
+    else if (route === 'detail' && book) screen = <window.FolioBookDetail book={book} onBack={() => go('catalog')} onAdd={() => addToLib(book)} />;
+    else if (route === 'cabinet') screen = <window.FolioCabinet data={data} account={account} onOpenBook={openBook} onRoute={go} />;
+    else if (route === 'balance') screen = <window.FolioBalance account={account} balance={balance} />;
+    else if (route === 'books') screen = <window.FolioMyBooks data={data} account={account} onOpenBook={openBook} />;
+    else if (route === 'blog') screen = <window.FolioBlog data={data} account={account} />;
+    else screen = <window.FolioHome data={data} activeGenre={genre[0]} activeSub={genre[1]} onSelectGenre={selectGenre} onOpenBook={openBook} onAdd={addToLib} />;
+
+    return (
+      <window.FolioShell
+        route={route} onRoute={go} role={account.role}
+        account={account} accounts={ACCOUNTS} balance={balance}
+        onSwitch={(a) => { setAccount(a); if (a.role !== 'author' && route === 'books') go('catalog'); flash(`Switched to ${a.name}`); }}
+      >
+        <div className="folio-page-fade" key={route + book?.title}>{screen}</div>
+        {toast && <Toast msg={toast} />}
+        {panel}
+        <KitToggle />
+      </window.FolioShell>
+    );
+  }
+
+  // Floating button that opens/closes the Design kit panel (drives the host edit-mode protocol).
+  function KitToggle() {
+    const [open, setOpen] = React.useState(false);
+    React.useEffect(() => {
+      const onMsg = (e) => {
+        const t = e && e.data && e.data.type;
+        if (t === '__activate_edit_mode') setOpen(true);
+        else if (t === '__deactivate_edit_mode' || t === '__edit_mode_dismissed') setOpen(false);
+      };
+      window.addEventListener('message', onMsg);
+      return () => window.removeEventListener('message', onMsg);
+    }, []);
+    React.useEffect(() => { window.lucide && window.lucide.createIcons(); });
+    const toggle = () => {
+      const next = !open;
+      setOpen(next);
+      window.postMessage({ type: next ? '__activate_edit_mode' : '__deactivate_edit_mode' }, '*');
+    };
+    return (
+      <button onClick={toggle} title={open ? 'Close design kit' : 'Open design kit'} aria-label="Design kit"
+        style={{
+          position: 'fixed', left: 18, bottom: 18, zIndex: 1001, width: 52, height: 52, borderRadius: 999,
+          border: 'none', cursor: 'pointer', display: 'grid', placeItems: 'center',
+          background: open ? 'var(--ember-500)' : 'var(--ink-700)', color: '#fff',
+          boxShadow: 'var(--shadow-lg)', transition: 'background .16s var(--ease-out), transform .16s var(--ease-out)',
+        }}
+        onMouseDown={(e) => e.currentTarget.style.transform = 'scale(.94)'}
+        onMouseUp={(e) => e.currentTarget.style.transform = ''}
+        onMouseLeave={(e) => e.currentTarget.style.transform = ''}>
+        <i data-lucide={open ? 'x' : 'sliders-horizontal'} style={{ width: 22, height: 22 }}></i>
+      </button>
+    );
+  }
+
+  function Toast({ msg }) {
+    return (
+      <div style={{
+        position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)', zIndex: 1000,
+        background: 'var(--ink-900)', color: '#fff', padding: '12px 20px', borderRadius: 'var(--radius-pill)',
+        boxShadow: 'var(--shadow-lg)', font: 'var(--type-label)', display: 'flex', alignItems: 'center', gap: 9,
+        animation: 'folioFade .22s var(--ease-out)',
+      }}>
+        <i data-lucide="check" style={{ width: 17, height: 17, color: 'var(--ember-400)' }}></i>{msg}
+      </div>
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
