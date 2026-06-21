@@ -45,7 +45,7 @@ docs/
   *.html              # the 8 pages
   styles.css          # design-system entry (imports tokens/)
   tokens/             # color, type, spacing, fonts (CSS custom properties)
-  lib/_ds_bundle.js   # compiled Folio components (Button, BookCard, GenreNav, …)
+  lib/folio-bundle.js # compiled Folio components (Button, BookCard, GenreNav, …)
   app/
     data.js           # genre taxonomy + sample catalog/blog/user + sample prose
     theme.js          # Design-kit presets + hex→ramp generator + localStorage (applied on load)
@@ -59,5 +59,8 @@ docs/
 React 18, ReactDOM, Babel standalone (transpiles the `.jsx` in the browser), Lucide icons, and the four Google Fonts. An internet connection is required for these to load. For a fully offline/production build, precompile the JSX and self-host React, Lucide, and the fonts.
 
 ## Updating
-- **Components changed?** Re-copy the project's compiled `_ds_bundle.js` into `lib/`.
+- **Components changed?** Re-copy the project's compiled `_ds_bundle.js` into `lib/` **and rename it to `folio-bundle.js`** (the pages load that name).
 - **Screens/theme changed?** Edit the files in `app/` directly — they are plain scripts, no build step.
+
+## Note on GitHub Pages & the `.nojekyll` file
+GitHub Pages runs Jekyll, which **ignores files/folders that start with `_`**. That's why the component bundle is named `folio-bundle.js` (not `_ds_bundle.js`) and why this folder includes an empty **`.nojekyll`** file — it tells Pages to serve every file as-is. Keep `.nojekyll` in the deployed folder.
