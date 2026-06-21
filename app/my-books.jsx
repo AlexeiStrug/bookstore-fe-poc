@@ -20,6 +20,14 @@
       .mb__bg { font: var(--type-caption); color: var(--text-muted); }
       .mb__num { font: 600 var(--text-md) var(--font-mono); color: var(--ink-800); }
       .mb__actions { display: flex; gap: 4px; }
+      @media (max-width: 680px) {
+        .mb { padding: 18px 16px 50px; }
+        .mb__head { flex-direction: column; align-items: flex-start; gap: 14px; }
+        .mb__title { font-size: var(--text-3xl); }
+        .mb__tiles { grid-template-columns: repeat(2,1fr); }
+        .mb__row { grid-template-columns: 40px 1fr auto; gap: 12px; }
+        .mb__row--head, .mb__row > :nth-child(3), .mb__row > :nth-child(4), .mb__row > :nth-child(5) { display: none; }
+      }
     `;
     document.head.appendChild(el);
   }

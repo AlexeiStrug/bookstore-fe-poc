@@ -26,6 +26,13 @@
       .bd__desc { font: var(--type-reading); color: var(--text-body); max-width: 62ch; }
       .bd__author-card { display: flex; align-items: center; gap: 14px; margin-top: 30px; }
       @media (max-width: 760px) { .bd__top { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+      @media (max-width: 600px) {
+        .bd { padding: 18px 16px 50px; }
+        .bd__title { font-size: var(--text-3xl); }
+        .bd__row { justify-content: center; }
+        .bd__meta { gap: 18px; flex-wrap: wrap; justify-content: center; }
+        .rdr__page { padding: 28px 22px; }
+      }
 
       /* Read-sample reader */
       .rdr__scrim { position: fixed; inset: 0; z-index: 900; background: var(--overlay-scrim);

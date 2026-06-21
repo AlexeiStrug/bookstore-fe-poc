@@ -23,6 +23,7 @@
         border: 1px solid var(--border-default); border-radius: var(--radius-md); padding: 14px 0; cursor: pointer; }
       .recharge button[data-on="true"] { border-color: var(--ink-600); background: var(--ink-50); color: var(--ink-700); box-shadow: var(--shadow-focus); }
       @media (max-width: 800px) { .bal__main { grid-template-columns: 1fr; } .bal__tiles { grid-template-columns: 1fr; } }
+      @media (max-width: 600px) { .bal { padding: 18px 16px 50px; } .bal__title { font-size: var(--text-3xl); } }
     `;
     document.head.appendChild(el);
   }

@@ -25,6 +25,15 @@
       .cab__grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 22px; margin-top: 22px; }
       .blogitem { display: flex; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border-subtle); }
       @media (max-width: 900px) { .cab__grid { grid-template-columns: repeat(2,1fr); } }
+      @media (max-width: 600px) {
+        .cab { padding: 16px 12px 50px; }
+        .cab__id { flex-direction: column; align-items: flex-start; padding: 0 16px; }
+        .cab__idcard { flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; }
+        .cab__idcard > div:last-child { margin-left: 0 !important; }
+        .cab__body { padding: 0 16px 24px; }
+        .cab__statbar { gap: 22px; flex-wrap: wrap; }
+        .cab__name { font-size: var(--text-2xl); }
+      }
     `;
     document.head.appendChild(el);
   }

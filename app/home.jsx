@@ -30,6 +30,14 @@
         transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast); }
       .chip:hover { background: var(--paper-100); border-color: var(--border-strong); }
       @media (max-width: 900px) { .home { grid-template-columns: 1fr; } .home__side { display: none; } .grid-books { grid-template-columns: repeat(2,1fr); } }
+      @media (max-width: 600px) {
+        .home { padding: 16px; }
+        .home__hero { flex-direction: column; align-items: flex-start; padding: 26px 22px; gap: 20px; }
+        .home__hero h1 { font-size: var(--text-3xl); }
+        .home__hero > div:last-child { align-self: center; }
+        .sec { margin-top: 30px; }
+        .grid-books { gap: 16px; }
+      }
     `;
     document.head.appendChild(el);
   }

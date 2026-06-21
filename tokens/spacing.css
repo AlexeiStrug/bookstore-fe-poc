@@ -1,0 +1,67 @@
+/* ============================================================
+   FOLIO — SPACING, RADIUS, SHADOW, LAYOUT TOKENS
+   Base unit: 4px. Warm, soft, low-contrast elevation.
+   ============================================================ */
+
+:root {
+  /* ---- SPACING SCALE (4px base) ---- */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* ---- RADIUS ---- */
+  --radius-xs:   4px;
+  --radius-sm:   6px;
+  --radius-md:   8px;   /* buttons, inputs */
+  --radius-lg:   12px;  /* cards */
+  --radius-xl:   16px;  /* large panels */
+  --radius-2xl:  24px;
+  --radius-pill: 999px;
+  --radius-book: 3px;   /* book-cover corners — subtle */
+
+  /* ---- BORDERS ---- */
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+
+  /* ---- SHADOWS (warm-tinted, soft) ---- */
+  --shadow-xs:  0 1px 2px rgba(20, 39, 59, 0.06);
+  --shadow-sm:  0 1px 3px rgba(20, 39, 59, 0.08), 0 1px 2px rgba(20, 39, 59, 0.04);
+  --shadow-md:  0 4px 12px rgba(20, 39, 59, 0.08), 0 1px 3px rgba(20, 39, 59, 0.05);
+  --shadow-lg:  0 12px 28px rgba(20, 39, 59, 0.12), 0 2px 6px rgba(20, 39, 59, 0.06);
+  --shadow-xl:  0 24px 56px rgba(20, 39, 59, 0.16), 0 4px 12px rgba(20, 39, 59, 0.08);
+  /* book covers cast a directional, warmer shadow */
+  --shadow-book: 0 10px 24px rgba(20, 39, 59, 0.20), 0 2px 6px rgba(20, 39, 59, 0.12);
+  --shadow-focus: 0 0 0 3px var(--focus-ring);
+  --shadow-inset: inset 0 1px 2px rgba(20, 39, 59, 0.06);
+
+  /* ---- LAYOUT ---- */
+  --container-max: 1240px;
+  --sidebar-width: 264px;     /* genre sidebar */
+  --header-height: 68px;
+  --content-gutter: var(--space-8);
+
+  /* ---- MOTION ---- */
+  --ease-out:   cubic-bezier(0.22, 0.61, 0.36, 1);  /* @kind other */
+  --ease-in-out:cubic-bezier(0.45, 0, 0.4, 1);      /* @kind other */
+  --ease-spring:cubic-bezier(0.34, 1.4, 0.5, 1);    /* @kind other */
+  --dur-fast:   0.14s;  /* @kind other */
+  --dur-base:   0.22s;  /* @kind other */
+  --dur-slow:   0.32s;  /* @kind other */
+
+  /* ---- Z-INDEX ---- */
+  --z-sticky:  100;   /* @kind other */
+  --z-overlay: 800;   /* @kind other */
+  --z-modal:   900;   /* @kind other */
+  --z-toast:   1000;  /* @kind other */
+}

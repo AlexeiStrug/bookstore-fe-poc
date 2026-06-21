@@ -19,6 +19,14 @@
       .lib__grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 26px; }
       .lib__empty { text-align: center; padding: 70px 20px; color: var(--text-muted); }
       @media (max-width: 900px) { .lib__grid { grid-template-columns: repeat(3,1fr); } }
+      @media (max-width: 600px) {
+        .lib { padding: 18px 16px 50px; }
+        .lib__title { font-size: var(--text-3xl); }
+        .lib__grid { grid-template-columns: repeat(2,1fr); gap: 16px; }
+        .lib__tools { width: 100%; justify-content: space-between; }
+        .folio-tabs { overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+        .folio-tabs::-webkit-scrollbar { display: none; }
+      }
     `;
     document.head.appendChild(el);
   }

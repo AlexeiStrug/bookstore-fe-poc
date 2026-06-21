@@ -1,40 +1,63 @@
-# Folio Portal — UI Kit
+# Folio — Portal Website (multi-page, deployable)
 
-A high-fidelity, clickable recreation of the Folio reader/author portal. Open `index.html` for the full interactive prototype.
+A multi-page static build of the Folio portal. Every section is its own HTML page, sharing the design-system styles, the compiled component bundle, and a set of screen scripts. No build step — open in a browser or serve as static files.
 
-## What it demonstrates
-- **Homepage / Genre catalog** (`Homepage.jsx`) — the always-visible expandable **genre sidebar** beside a full-width catalog: ink-blue hero, Trending, Browse-by-genre chips, New arrivals, Free this month.
-- **My Library** (`MyLibrary.jsx`) — the six shelves (Reading Now · Want to Read · Read · Favorites · Purchased · Gift) as no-reload tabs, with a **privacy toggle** and **sort** (date / A–Z / rating).
-- **Book Detail** (`BookDetail.jsx`) — cover, rating, price, description, metadata, Add-to-Library, author follow, and a **"Read sample" reader**: a paginated modal of the book's opening pages (drop-cap, prev/next + keyboard ←/→, progress bar, Esc to close) ending in an Add-to-Library CTA. Sample text lives in `data.js` (`SAMPLE`).
-- **Personal Cabinet** (`Cabinet.jsx`) — avatar + name, followers/following (hideable), books & blog tabs, the **two-pen-names** explainer, logout.
-- **Balance** (`Balance.jsx`) — switches between **reader wallet (recharge)** and **author earnings (withdraw)**, with activity history.
-- **My Books** (`MyBooks.jsx`, authors) — publish / edit / delete table with sales stats.
-- **My Blog** (`Blog.jsx`) — public author feed + composer.
-- **Login / Register** (`Login.jsx`) — includes the **2-accounts-per-email** chooser.
+## Pages
+| File | Section |
+|---|---|
+| `index.html` | Genres / Catalog (home) — genre sidebar + catalog |
+| `library.html` | My Library (6 shelves) |
+| `book.html` | Book detail + "Read sample" reader |
+| `profile.html` | Personal Cabinet |
+| `balance.html` | Balance (reader wallet / author earnings) |
+| `my-books.html` | My Books (authors) |
+| `blog.html` | My Blog |
+| `login.html` | Login / Register (2 accounts per email) |
 
-## Golden rules honored
-1. **My Library is first** in the primary nav and visually emphasized (filled ink pill when active).
-2. **Genres are the homepage hero**, with the **genre sidebar always visible** on desktop (collapses on narrow widths).
-3. **Two accounts per email** — switch pen names from the account menu (top-right); role drives the nav (My Books only for authors) and the Balance view.
+Navigation between pages is real URL navigation. Current account, selected book, genre, and the **Design kit** theme persist in `localStorage`, so they carry across pages.
 
-## Design kit (live configurator)
-Open the **Tweaks** toggle in the toolbar to reveal the **Design kit** panel — it re-themes the whole portal at runtime by overriding the design-system CSS custom properties on `:root`:
-- **Brand** — 7 presets (Ink Blue · Forest · Plum · Charcoal · Burgundy · Espresso · Midnight) **+ Custom**: pick any hex and a full `--ink-50…950` tonal ramp is generated from it.
-- **Accent** — 7 presets (Terracotta · Amber · Rose · Teal · Coral · Violet · Olive) **+ Custom hex** → generates the `--ember-*` ramp + `--rating`.
-- **Background** — Warm paper · Cool white · Cream · Soft gray · Sand (`--paper-*` + surfaces)
-- **Headline / Body font** — curated serif & sans families (`--font-display`, `--font-sans`)
-- **Type scale** — 0.85×–1.2× multiplier across the whole `--text-*` ramp
-- **Corners** — Compact · Default · Rounded (`--radius-*`)
-- **Density** — Compact · Cozy · Comfortable (scales the `--space-*` ramp)
-- **Elevation** — Flat · Soft · Lifted (`--shadow-*`)
-- **Reset to Folio defaults**
+## Run on localhost
+The pages load scripts with relative paths, so you need a static server (opening `index.html` via `file://` will be blocked by the browser for module/asset loading).
 
-The hex→ramp generator (HSL-based, fixed-lightness anchors per step) lives in `theme-presets.js` alongside the presets; the panel is wired in `index.html` via `tweaks-panel.jsx` + `useTweaks`. A **floating toggle button** (bottom-left) opens/closes the panel in addition to the toolbar's Tweaks switch. Because every component reads the tokens (never hard-coded colors/fonts), one change cascades everywhere.
+```bash
+# from inside this folder:
+python3 -m http.server 8000
+# then open http://localhost:8000
+```
+or
+```bash
+npx serve .        # then open the printed URL
+```
 
-## How it's built
-- `index.html` wires routing + account/role state and mounts each screen. Plain `<script>` for `_ds_bundle.js` and `data.js`; `<script type="text/babel" src>` for each screen.
-- Screens **compose the design-system components** from `window.FolioDesignSystem_baaf45` (Button, BookCard, GenreNav, Tabs, StatTile, …) — they don't re-implement primitives.
-- Icons: **Lucide** via CDN. Book art: **typographic covers** (`BookCover`) — no stock imagery.
-- `data.js` holds the genre taxonomy (11 categories + subgenres), a sample catalog, blog posts, and the demo user.
+## Publish on GitHub Pages
+This folder is named `docs/` on purpose — GitHub Pages can serve directly from it.
 
-> This is a from-scratch product recreation (no prior codebase/Figma). It prioritizes component coverage and the brief's golden rules over exhaustively building every sub-view.
+1. Push the repo to GitHub (this folder at `docs/`).
+2. Repo **Settings → Pages**.
+3. **Source:** *Deploy from a branch*. **Branch:** `main`, **Folder:** `/docs`.
+4. Save. Your site appears at `https://<user>.github.io/<repo>/` in a minute or two.
+
+> If you'd rather serve from the repo root, move the contents of `docs/` to the root and pick `/ (root)` as the Pages folder.
+
+## Structure
+```
+docs/
+  *.html              # the 8 pages
+  styles.css          # design-system entry (imports tokens/)
+  tokens/             # color, type, spacing, fonts (CSS custom properties)
+  lib/_ds_bundle.js   # compiled Folio components (Button, BookCard, GenreNav, …)
+  app/
+    data.js           # genre taxonomy + sample catalog/blog/user + sample prose
+    theme.js          # Design-kit presets + hex→ramp generator + localStorage (applied on load)
+    kit.jsx           # the floating Design-kit panel widget
+    shell.jsx         # header + primary nav + bottom nav + account switcher
+    home/library/book-detail/cabinet/balance/my-books/blog/login.jsx  # screens
+    site.js           # per-page bootstrap (mounts the right screen by data-page)
+```
+
+## Dependencies (loaded from CDN)
+React 18, ReactDOM, Babel standalone (transpiles the `.jsx` in the browser), Lucide icons, and the four Google Fonts. An internet connection is required for these to load. For a fully offline/production build, precompile the JSX and self-host React, Lucide, and the fonts.
+
+## Updating
+- **Components changed?** Re-copy the project's compiled `_ds_bundle.js` into `lib/`.
+- **Screens/theme changed?** Edit the files in `app/` directly — they are plain scripts, no build step.

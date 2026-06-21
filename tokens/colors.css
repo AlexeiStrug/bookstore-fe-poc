@@ -1,0 +1,106 @@
+/* ============================================================
+   FOLIO — COLOR TOKENS
+   Anchor: deep Ink Blue + warm Paper neutrals + Terracotta accent.
+   A warm-literary / modern-editorial palette.
+   ============================================================ */
+
+:root {
+  /* ---- INK BLUE (primary brand + actions) ---- */
+  --ink-950: #0F1B29;   /* near-black navy — headlines on paper */
+  --ink-900: #14273B;   /* primary text */
+  --ink-800: #1B3553;
+  --ink-700: #1E3A5F;   /* ★ brand ink blue — primary buttons */
+  --ink-600: #2A5180;
+  --ink-500: #356395;
+  --ink-400: #5683AE;
+  --ink-300: #8AAAC7;
+  --ink-200: #C2D4E4;
+  --ink-100: #E1EAF2;
+  --ink-50:  #F0F5F9;
+
+  /* ---- AZURE (links / interactive highlight, brighter than ink) ---- */
+  --azure-600: #1F5FA8;
+  --azure-500: #2670C0;
+  --azure-100: #E2EDF8;
+
+  /* ---- PAPER (warm neutral surfaces) ---- */
+  --paper-50:  #FCFAF5;  /* page background */
+  --paper-100: #F7F1E7;  /* alternate section */
+  --paper-200: #EFE6D6;  /* hairline borders, dividers */
+  --paper-300: #E2D5BF;  /* stronger border */
+  --paper-400: #CDBC9F;
+
+  /* ---- SLATE (cool gray UI text / muted) ---- */
+  --slate-700: #3A434F;
+  --slate-600: #4F5A68;
+  --slate-500: #6B7682;  /* secondary text */
+  --slate-400: #8B96A2;  /* placeholder / disabled text */
+  --slate-300: #B4BCC5;
+  --slate-200: #D8DDE3;
+  --slate-100: #ECEFF2;
+
+  --white: #FFFFFF;
+
+  /* ---- EMBER (terracotta warm accent: ratings, sale, author highlights) ---- */
+  --ember-700: #9A3F1E;
+  --ember-600: #B14E29;
+  --ember-500: #C2603A;  /* ★ warm accent */
+  --ember-400: #D67E5C;
+  --ember-200: #F0C9B6;
+  --ember-100: #F8E6DB;
+  --ember-50:  #FBF0E9;
+
+  /* ---- GOLD (rating stars / premium) ---- */
+  --gold-500: #D99A2B;
+  --gold-400: #E6B354;
+
+  /* ---- SEMANTIC HUES ---- */
+  --success-600: #226A45;
+  --success-500: #2E7D55;
+  --success-100: #DDF0E5;
+  --danger-600:  #A53D2F;
+  --danger-500:  #BC4B3C;
+  --danger-100:  #F7DED9;
+  --warning-600: #A9741F;
+  --warning-500: #C28A2C;
+  --warning-100: #F7E9CC;
+
+  /* ============================================================
+     SEMANTIC ALIASES — reference these in components
+     ============================================================ */
+
+  /* surfaces */
+  --surface-page:      var(--paper-50);
+  --surface-alt:       var(--paper-100);
+  --surface-card:      var(--white);
+  --surface-sunken:    var(--paper-100);
+  --surface-inverse:   var(--ink-900);
+
+  /* text */
+  --text-display:      var(--ink-950);
+  --text-heading:      var(--ink-900);
+  --text-body:         var(--slate-700);
+  --text-muted:        var(--slate-500);
+  --text-faint:        var(--slate-400);
+  --text-on-ink:       #EAF1F8;
+  --text-on-ink-muted: #A9C0D6;
+  --text-link:         var(--azure-600);
+
+  /* borders */
+  --border-subtle:     var(--paper-200);
+  --border-default:    var(--paper-300);
+  --border-strong:     var(--slate-300);
+  --border-focus:      var(--ink-600);
+
+  /* brand / actions */
+  --brand:             var(--ink-700);
+  --brand-hover:       var(--ink-800);
+  --brand-active:      var(--ink-900);
+  --accent:            var(--ember-500);
+  --accent-hover:      var(--ember-600);
+  --rating:            var(--gold-500);
+
+  /* states */
+  --focus-ring:        rgba(30, 58, 95, 0.35);
+  --overlay-scrim:     rgba(15, 27, 41, 0.55);
+}

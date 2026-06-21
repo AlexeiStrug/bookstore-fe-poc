@@ -39,7 +39,7 @@
     return (
       <div className="lg">
         <div className="lg__art">
-          <img src="../../assets/folio-logo-inverse.svg" alt="Folio" style={{ height: 34 }} />
+          <window.FolioLogo inverse height={34} />
           <div>
             <h2>A library of your own.</h2>
             <p style={{ color: 'var(--text-on-ink-muted)', font: 'var(--type-body-lg)', maxWidth: 380, marginTop: 14 }}>
